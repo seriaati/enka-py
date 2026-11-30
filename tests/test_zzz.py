@@ -6,7 +6,7 @@ import pytest
 from enka.assets.data import AssetData
 from enka.clients.base import BaseClient
 from enka.errors import GameMaintenanceError, PlayerDoesNotExistError
-from enka.zzz import Gender, Language, ZZZClient
+from enka.zzz import Element, Gender, Language, ProfessionType, ZZZClient
 
 
 async def test_update_assets(zzz_client: ZZZClient) -> None:
@@ -108,3 +108,13 @@ async def test_stale_assets(zzz_client: ZZZClient, monkeypatch: pytest.MonkeyPat
         # The gear is still missing, but assets were just refreshed
         await zzz_client.fetch_showcase("1300025292")
         assert len(updates) == len(assets._assets)
+
+
+def test_unknown_element_falls_back() -> None:
+    assert Element("NewElement") is Element.UNKNOWN
+    assert Element("Fire") is Element.FIRE
+
+
+def test_unknown_profession_type_falls_back() -> None:
+    assert ProfessionType("NewSpecialty") is ProfessionType.UNKNOWN
+    assert ProfessionType("Armorer") is ProfessionType.ARMORER

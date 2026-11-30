@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import sys
 from enum import IntEnum
 
@@ -172,6 +174,10 @@ class ProfessionType(StrEnum):
     ARMORER = "Armorer"
     UNKNOWN = "Unknown"
 
+    @classmethod
+    def _missing_(cls, _value: object) -> ProfessionType:
+        return cls.UNKNOWN
+
 
 class Element(StrEnum):
     """ZZZ element type."""
@@ -187,6 +193,10 @@ class Element(StrEnum):
     LUMIFLUX = "Lumen"
     WIND = "Wind"
     UNKNOWN = "Unknown"
+
+    @classmethod
+    def _missing_(cls, _value: object) -> Element:
+        return cls.UNKNOWN
 
     @property
     def icon(self) -> str:
