@@ -192,6 +192,7 @@ class Element(StrEnum):
     ZHEN_ASSAULT = "ZhenZhenAssault"
     LUMIFLUX = "Lumen"
     WIND = "Wind"
+    GENESIS_FLARE = "GenesisFlare"
     UNKNOWN = "Unknown"
 
     @classmethod
