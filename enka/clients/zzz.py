@@ -373,7 +373,8 @@ class ZZZClient(BaseClient):
         pfp_data = self._assets.pfps.get(str(player.id))
         if pfp_data:
             player.avatar = f"https://enka.network{pfp_data['Icon']}"
-        else:
+        # Enka returns 0 when the player has no profile picture set
+        elif player.id != 0:
             logger.error(f"Avatar data not found for {player.id}, consider calling update_assets()")
             self._missing_assets = True
 

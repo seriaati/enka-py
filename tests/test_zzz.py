@@ -110,6 +110,16 @@ async def test_stale_assets(zzz_client: ZZZClient, monkeypatch: pytest.MonkeyPat
         assert len(updates) == len(assets._assets)
 
 
+async def test_unset_profile_picture(zzz_client: ZZZClient) -> None:
+    with contextlib.suppress(GameMaintenanceError):
+        raw = await zzz_client.fetch_showcase("1300025292", raw=True)
+        raw["PlayerInfo"]["SocialDetail"]["ProfileDetail"]["ProfileId"] = 0
+
+        showcase = zzz_client.parse_showcase(raw)
+        assert showcase.player.avatar is None
+        assert not zzz_client._missing_assets
+
+
 def test_unknown_element_falls_back() -> None:
     assert Element("NewElement") is Element.UNKNOWN
     assert Element("Fire") is Element.FIRE
