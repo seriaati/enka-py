@@ -62,6 +62,9 @@ import enka
 async with enka.GenshinClient() as client:
     raw = await client.fetch_showcase(901211014, raw=True)
     parsed = client.parse_showcase(raw)
+
+    raw_builds = await client.fetch_builds(parsed.owner, raw=True)
+    builds = client.parse_builds(raw_builds)
 ```
 
 ## Catching Exceptions

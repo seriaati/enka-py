@@ -394,7 +394,15 @@ class HSRClient(BaseClient):
         self._post_process_showcase(showcase)
         return showcase
 
-    def _parse_builds(self, data: dict[str, Any]) -> dict[str, list[Build]]:
+    def parse_builds(self, data: dict[str, Any]) -> dict[str, list[Build]]:
+        """Parse the given builds data.
+
+        Args:
+            data: The builds data, as returned by `fetch_builds` with `raw=True`.
+
+        Returns:
+            Character ID to list of builds mapping.
+        """
         self._missing_assets = False
         result: dict[str, list[Build]] = {}
 
@@ -407,18 +415,32 @@ class HSRClient(BaseClient):
 
         return result
 
-    async def fetch_builds(self, owner: Owner | OwnerInput) -> dict[str, list[Build]]:
+    @overload
+    async def fetch_builds(
+        self, owner: Owner | OwnerInput, *, raw: Literal[False] = False
+    ) -> dict[str, list[Build]]: ...
+    @overload
+    async def fetch_builds(
+        self, owner: Owner | OwnerInput, *, raw: Literal[True] = True
+    ) -> dict[str, Any]: ...
+    async def fetch_builds(
+        self, owner: Owner | OwnerInput, *, raw: bool = False
+    ) -> dict[str, list[Build]] | dict[str, Any]:
         """Fetch the character builds of the given owner.
 
         Args:
             owner: The owner of the builds.
+            raw: Whether to return the raw data, defaults to False.
 
         Returns:
-            Character ID to list of builds mapping.
+            Character ID to list of builds mapping, or the raw builds data.
         """
         data = await self._request_profile(owner)
-        result = self._parse_builds(data)
+        if raw:
+            return data
+
+        result = self.parse_builds(data)
         if self._should_update_assets(self._assets):
             await self.update_assets()
-            result = self._parse_builds(data)
+            result = self.parse_builds(data)
         return result
