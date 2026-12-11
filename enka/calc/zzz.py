@@ -153,6 +153,10 @@ class LayerGenerator:
                 math.floor(math.floor(prop_sum.defense) * defense_to_atk_multiplier[enh]),
             )
 
+        if a.id in {1601, 1611}:
+            # Sunbringer and Claret gain CRIT Rate equal to 0.35 times their CRIT DMG.
+            layer.add("Crit_Delta", math.floor(math.floor(prop_sum.crit_dmg) * 0.35))
+
         if a.specialty is ProfessionType.RUPTURE:
             # Rupture characters gain extra Sheer Force based on their ATK, with every 1 point of ATK increasing Sheer Force by 0.3.
             layer.add("SkipDefAtk_Delta", math.floor(math.floor(prop_sum.atk) * 0.3))
